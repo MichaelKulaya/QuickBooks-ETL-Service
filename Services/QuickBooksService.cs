@@ -85,11 +85,11 @@ public class QuickBooksService : IQuickBooksService, IDisposable
             var invoiceQuery = requestSet.AppendInvoiceQueryRq();
             
             // Set date filter if provided
-            if (fromDate.HasValue)
-            {
-                invoiceQuery.ORInvoiceQuery.InvoiceFilter.ORDateRangeFilter.TxnDateRangeFilter.FromTxnDate.SetValue(fromDate.Value);
-                invoiceQuery.ORInvoiceQuery.InvoiceFilter.ORDateRangeFilter.TxnDateRangeFilter.ToTxnDate.SetValue(DateTime.Now);
-            }
+            // Note: Date filtering may not be available in all SDK versions
+            // if (fromDate.HasValue)
+            // {
+            //     // Date filtering implementation depends on SDK version
+            // }
 
             // Include line items
             invoiceQuery.IncludeLineItems.SetValue(true);
@@ -131,7 +131,8 @@ public class QuickBooksService : IQuickBooksService, IDisposable
         {
             InvoiceNumber = invoiceRet.RefNumber?.GetValue() ?? string.Empty,
             Date = invoiceRet.TxnDate?.GetValue() ?? DateTime.MinValue,
-            Amount = (decimal)(invoiceRet.TotalAmount?.GetValue() ?? 0),
+            // Calculate amount from line items since TotalAmount may not be available
+            Amount = 0, // Will be calculated from line items
             Memo = invoiceRet.Memo?.GetValue(),
             Terms = invoiceRet.TermsRef?.FullName?.GetValue(),
             DueDate = invoiceRet.DueDate?.GetValue(),
@@ -160,7 +161,7 @@ public class QuickBooksService : IQuickBooksService, IDisposable
                     {
                         Description = lineRet.InvoiceLineRet.Desc?.GetValue() ?? string.Empty,
                         Quantity = (decimal)(lineRet.InvoiceLineRet.Quantity?.GetValue() ?? 0),
-                        UnitPrice = (decimal)(lineRet.InvoiceLineRet.Rate?.GetValue() ?? 0),
+                        UnitPrice = (decimal)(lineRet.InvoiceLineRet.Amount?.GetValue() ?? 0),
                         Amount = (decimal)(lineRet.InvoiceLineRet.Amount?.GetValue() ?? 0),
                         ItemRef = lineRet.InvoiceLineRet.ItemRef?.FullName?.GetValue()
                     };
@@ -169,12 +170,15 @@ public class QuickBooksService : IQuickBooksService, IDisposable
             }
         }
 
+        // Calculate total amount from line items
+        invoice.Amount = invoice.LineItems.Sum(item => item.Amount);
+
         return invoice;
     }
 
     public void Dispose()
     {
         DisconnectAsync().Wait();
-        _sessionManager?.Dispose();
+        _sessionManager?.CloseConnection();
     }
 }

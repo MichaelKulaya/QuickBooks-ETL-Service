@@ -25,7 +25,8 @@
     <PackageReference Include="System.Text.Json" Version="9.0.0" />
     <!-- QuickBooks Desktop SDK - QBFC15Lib reference -->
     <Reference Include="QBFC15Lib">
-      <HintPath>C:\Program Files\Intuit\IDN\QBSDK16.0\samples\qbdt\c-sharp\QBFC\WCECommSample\service\Bin\Interop.QBFC15Lib.dll</HintPath>
+      <HintPath>Interop.QBFC15Lib.dll</HintPath>
+      <Private>True</Private>
     </Reference>
   </ItemGroup>
 
@@ -34,6 +35,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="appsettings.Development.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Interop.QBFC15Lib.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
