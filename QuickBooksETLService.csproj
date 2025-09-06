@@ -23,9 +23,10 @@
     <PackageReference Include="Microsoft.Extensions.Logging.EventLog" Version="9.0.0" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.0" />
     <PackageReference Include="System.Text.Json" Version="9.0.0" />
-    <!-- QuickBooks Desktop SDK - Install QBFC15Lib manually -->
-    <!-- Download from: https://developer.intuit.com/app/developer/qbdesktop/docs/get-started/get-started-with-quickbooks-desktop-sdk -->
-    <!-- Reference: <Reference Include="QBFC15Lib" /> -->
+    <!-- QuickBooks Desktop SDK - QBFC15Lib reference -->
+    <Reference Include="QBFC15Lib">
+      <HintPath>C:\Program Files\Intuit\IDN\QBSDK16.0\samples\qbdt\c-sharp\QBFC\WCECommSample\service\Bin\Interop.QBFC15Lib.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
