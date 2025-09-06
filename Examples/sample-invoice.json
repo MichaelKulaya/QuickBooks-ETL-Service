@@ -1,0 +1,31 @@
+{
+  "invoiceNumber": "INV-2024-001",
+  "date": "2024-01-15T10:30:00Z",
+  "customer": {
+    "id": "CUST-12345",
+    "name": "Acme Corporation",
+    "email": "billing@acme.com",
+    "phone": "+1-555-0123"
+  },
+  "amount": 2500.00,
+  "lineItems": [
+    {
+      "description": "Professional Services - Web Development",
+      "quantity": 20.0,
+      "unitPrice": 75.00,
+      "amount": 1500.00,
+      "itemRef": "SERV-WEB-001"
+    },
+    {
+      "description": "Consulting - System Architecture",
+      "quantity": 10.0,
+      "unitPrice": 100.00,
+      "amount": 1000.00,
+      "itemRef": "CONS-ARCH-001"
+    }
+  ],
+  "memo": "Monthly development services for Q1 2024",
+  "terms": "Net 30",
+  "dueDate": "2024-02-14T00:00:00Z",
+  "status": "Pending"
+}
